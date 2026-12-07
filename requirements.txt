@@ -1,0 +1,20 @@
+# Tested with Python 3.14 on Windows 11, one NVIDIA RTX 5070 (CUDA 13.0 build of torch)
+torch==2.14.1
+numpy==2.5.5
+scikit-learn==1.9.1
+chess==1.11.2
+maia2==0.11.0        # install with --no-deps; it pins an older torch
+einops==0.8.2
+gdown==6.5.2
+PyYAML==6.0.4
+tqdm==4.70.1
+pandas==3.1.2
+joblib==1.6.0
+matplotlib==3.11.2
+pillow==13.0.0       # board pictures for the image model
+zstandard==0.25.0
+pyzstd==0.20.1
+requests==2.34.2
+uvicorn==0.54.0      # scoring service
+pytest==9.1.1        # tests
+Markdown==3.11.3     # make_pdfs.py

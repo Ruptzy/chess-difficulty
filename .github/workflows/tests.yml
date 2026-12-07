@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ci.txt
+      - name: Check that every file compiles
+        run: python -m compileall -q src tests
+      - name: Run the tests
+        # The trained model and the data are not in the repository, so the
+        # tests that need them skip here and run on the training machine.
+        env:
+          CHESS_DIFFICULTY_HOME: ${{ runner.temp }}/chess-difficulty
+        run: python -m pytest -rs

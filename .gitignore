@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+_*.html
+# data, model weights and licensed games live outside the repository
+*.npz
+*.pt
+*.pgn
+*.joblib
+# personal presentation aids, kept locally only
+presenter_notes/

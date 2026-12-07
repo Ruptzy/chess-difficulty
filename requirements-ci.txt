@@ -1,0 +1,5 @@
+# What the tests need when no trained model is present (torch is installed separately, CPU build)
+numpy
+scikit-learn
+chess
+pytest
