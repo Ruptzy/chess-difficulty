@@ -6,6 +6,22 @@
 
 A chess engine tells you the best move. It does not tell you how likely a person is to miss it. This project trains a supervised deep learning model that takes a chess position, the player's rating and their clock, and returns the probability that their next move is a serious mistake (a move that loses 10 or more points of win probability).
 
+## The dataset was built from scratch
+
+**No prepared dataset was used: nothing from Kaggle or any other ready-made collection.** Every position, label and picture was produced by the code in this repository, starting from raw game files.
+
+| Step | What was done | Scale |
+|---|---|---|
+| 1. Stream the raw game files | `src/build_lichess.py` reads the monthly files of the [Lichess open database](https://database.lichess.org) (CC0) over the network and decompresses them on the fly | 4.8 million games read (October and November 2026) |
+| 2. Select games | Keep games with Stockfish evaluations, no bullet, no bots, and balance six rating bands | 93,999 games kept |
+| 3. Build positions and labels | Replay every game; store board, ratings and clock; compute the mistake label | 4,428,572 positions, 13.8% mistakes |
+| 4. Label grandmaster games | `src/label_pro.py` runs Stockfish on every position of 12,061 over-the-board grandmaster games, which come with no evaluations | 924,815 positions, about 2 hours of engine time |
+| 5. Draw the image dataset | `src/train_pixels.py` draws every position as a 128 × 128 picture | 4.4 million pictures |
+
+A third month (September 2026) was collected the same way as a hold-out that was never used for training or tuning.
+
+The data itself is not in this repository; the commands below rebuild it. The grandmaster games come from the ChessBase Mega Database 2027, which is licensed, so they are not included and must not be redistributed.
+
 ## Results
 
 | Model | Input | Test ROC AUC |
@@ -49,7 +65,7 @@ All models are scored on the same 447,337 test positions, from games none of the
 | **4c. Loss, metrics, optimizer, learning rate, batch size, epochs, regularisation, tuning** | Report section 8; slide 8 | `src/model.py`, `src/train_cnn.py` |
 | **4d. Benchmark vs deep learning; is the complexity justified?** | Report section 9; slide 9 | `src/analyze.py`, `src/ci.py` |
 | **5. Presentation**, 15 slides in the suggested order | `presentation/` | |
-| **Bonus: effort in obtaining the data** (built from raw game files, self-labelled grandmaster games, generated image dataset) | Report section 2; "How the dataset was obtained" below | `src/build_lichess.py`, `src/label_pro.py`, `src/train_pixels.py` |
+| **Bonus: effort in obtaining the data** (built from raw game files, self-labelled grandmaster games, generated image dataset) | Report section 2; "The dataset was built from scratch" above | `src/build_lichess.py`, `src/label_pro.py`, `src/train_pixels.py` |
 
 Beyond the requirements: error analysis and an input ablation (report section 10), a test on grandmaster games (section 11), and a tested scoring service with load tests and monitoring (section 12).
 
@@ -79,21 +95,7 @@ requirements.txt
 | `service.py`, `bench.py`, `loadtest.py`, `monitor.py` | Scoring service, speed and load tests, health check on new data |
 | `collect.py`, `report_figures.py`, `make_notebook.py`, `make_script.py`, `make_pdfs.py` | Gather results; build the figures, notebook, script and PDFs |
 
-## How the dataset was obtained
-
-No prepared dataset was used. Every position, label and picture was produced by the code in this repository.
-
-| Step | What was done | Scale |
-|---|---|---|
-| 1. Stream the raw game files | `src/build_lichess.py` reads the monthly files of the [Lichess open database](https://database.lichess.org) (CC0) over the network and decompresses them on the fly | 4.8 million games read (October and November 2026) |
-| 2. Select games | Keep games with Stockfish evaluations, no bullet, no bots, and balance six rating bands | 93,999 games kept |
-| 3. Build positions and labels | Replay every game; store board, ratings and clock; compute the mistake label | 4,428,572 positions, 13.8% mistakes |
-| 4. Label grandmaster games | `src/label_pro.py` runs Stockfish on every position of 12,061 over-the-board grandmaster games, which come with no evaluations | 924,815 positions, about 2 hours of engine time |
-| 5. Draw the image dataset | `src/train_pixels.py` draws every position as a 128 × 128 picture | 4.4 million pictures |
-
-A third month (September 2026) was collected the same way as a hold-out that was never used for training or tuning.
-
-The data itself is not in this repository; the commands below rebuild it. The grandmaster games come from the ChessBase Mega Database 2027, which is licensed, so they are not included and must not be redistributed.
+## Data location
 
 Data, model weights and results are written to `E:\chess-difficulty`. Set the environment variable `CHESS_DIFFICULTY_HOME` to use another folder.
 

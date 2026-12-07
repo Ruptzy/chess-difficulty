@@ -8,7 +8,7 @@ Harold Gonzalez · New College · Deep Learning final project · December 3, 202
 
 Chess engines report the best move. They do not report how likely a person is to miss it. This project builds a model that takes a position, the player's rating and their clock, and returns the probability that the next move is a serious mistake.
 
-- **Data:** 4.4 million positions from 93,999 Lichess games, built by hand from the raw monthly game files (4.8 million games read), plus 12,061 grandmaster games that I labelled with Stockfish myself. No prepared dataset was used.
+- **Data, built from scratch:** 4.4 million positions from 93,999 Lichess games, built by hand from the raw monthly game files (4.8 million games read), plus 12,061 grandmaster games that I labelled with Stockfish myself. No prepared dataset was used.
 - **Three deep models:** a CNN on pictures of the board, a CNN on the encoded position, and transfer learning from a pretrained network.
 - **Best model:** the pretrained Maia-2 network, fine-tuned for this task, reaches a test ROC AUC of 0.774. The best traditional model, gradient-boosted trees, reaches 0.704.
 - **What the score means:** in the tenth of positions the model rates riskiest, players go wrong 40% of the time. In the safest tenth, 0.4%.
@@ -24,9 +24,9 @@ The task is supervised binary classification. The input is a position, the ratin
 
 A reliable score has three uses: a training product that picks practice matched to the player's level, a coaching report that separates careless errors from truly hard positions, and a broadcast meter that shows how hard a position is for a human.
 
-## 2. Dataset
+## 2. Dataset: built from raw sources
 
-No prepared dataset was used. Every position, label and picture in this project was produced by code in this repository, in five steps.
+**No prepared dataset was used: nothing from Kaggle or any other ready-made collection.** Every position, label and picture in this project was produced by code in this repository, starting from raw game files, in five steps.
 
 | Step | What was done | Scale |
 |---|---|---|
@@ -266,7 +266,7 @@ Two next steps are already tested. Fine-tuning on 60% of the grandmaster games a
 
 ## 14. Conclusion
 
-Human difficulty in chess is predictable from the position, the rating and the clock. The best model reaches 0.774 against a benchmark of 0.704, its riskiest tenth carries 90 times the mistake rate of its safest, and it holds on grandmaster games it never saw. For a company, the recommendation is to invest in transfer learning and more data, not in a bigger custom network.
+Human difficulty in chess is predictable from the position, the rating and the clock. The project rests on a dataset built from scratch: 4.8 million raw games read, 4.4 million labelled positions kept, grandmaster games labelled with my own engine run, and every position drawn as a picture. The best model reaches 0.774 against a benchmark of 0.704, its riskiest tenth carries 90 times the mistake rate of its safest, and it holds on grandmaster games it never saw. For a company, the recommendation is to invest in transfer learning and more data, not in a bigger custom network.
 
 ## References
 
