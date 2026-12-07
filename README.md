@@ -39,7 +39,7 @@ All models are scored on the same 447,337 test positions, from games none of the
 - Trained only on online games, it scores 0.787 on 12,061 grandmaster games it never saw.
 - The gain comes from transfer learning. A CNN eight times larger scored the same as a small one.
 
-![ROC curves of the five models](docs/figures/roc_curves.svg)
+![ROC curves on the test set](docs/figures/roc_curves.svg)
 
 ## Where to look
 
@@ -118,7 +118,7 @@ python src/feature_importance.py
 
 # 3. deep learning models
 python src/train_cnn.py tune
-python src/train_cnn.py final data=lichess_all filters=128 blocks=8 lr=0.003
+python src/train_cnn.py final data=lichess_all filters=128 blocks=8 lr=0.003 epochs=10
 python src/train_pixels.py epochs=8
 python src/maia_transfer.py data=lichess_all epochs=3
 
@@ -127,6 +127,9 @@ python src/analyze.py lichess_all maia
 python src/demo.py lichess_all maia
 python src/ci.py lichess_all
 python src/maia_transfer.py data=lichess_all subset=100000 name=maia_s100000   # data scaling (also 300000, 1000000)
+python src/maia_transfer.py data=lichess_all ablate=board name=maia_boardonly  # input ablation
+python src/maia_transfer.py data=lichess_all eval=1 name=maia_eval             # engine evaluation as an input
+python src/seeds_gb.py                                                         # player-information-only benchmark
 python src/pro_finetune.py                                                     # adapt to grandmaster games
 
 # 5. service, tests, documents
@@ -134,6 +137,7 @@ python -m pytest
 python src/bench.py
 python src/loadtest.py
 python src/monitor.py lichessC
+python src/monitor.py cb otb=1
 python src/collect.py
 python src/report_figures.py
 python src/make_notebook.py

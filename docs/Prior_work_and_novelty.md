@@ -1,6 +1,6 @@
 # Prior work and what is new
 
-Based on two web searches run on December 3, 2026 (about 90 searches and page reads in total). Most details come from abstracts and project pages, not full papers. "Not found" means the search did not turn it up, not proof that it does not exist.
+This note records a literature search of papers and public projects, carried out in December 2026. Most details come from abstracts and project pages, not full papers. "Not found" means the search did not turn it up, not proof that it does not exist.
 
 ## Summary
 

@@ -65,7 +65,7 @@ fig, ax = plt.subplots(figsize=(7, 4))
 bars = ax.bar(labels, [r * 100 for r in cr], color=BLUE)
 ax.bar_label(bars, fmt="%.1f%%")
 ax.set_xlabel("Time left on the clock"); ax.set_ylabel("Mistake rate (%)")
-ax.set_title("Less time, more mistakes", loc="left")
+ax.set_title("Clock time barely changes the mistake rate", loc="left")
 fig.savefig(FIG / "eda_rate_by_clock.png"); plt.close(fig)
 
 # 5. distribution of win-probability change

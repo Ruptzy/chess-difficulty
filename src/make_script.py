@@ -25,7 +25,7 @@ S = [
 assert len(S) == 15
 json.dump([t for _, t in S], open(OUT / "script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n = sum(len(t.split()) for _, t in S)
-md = f"# Ten-minute script\n\n{n} words, about {round(n / 140)} minutes of speech, so 9 to 10 minutes with pauses and slide changes. This is the full-length version. The speaker notes in the slide deck hold a shorter version.\n\n"
+md = f"# Ten-minute script\n\nThe full spoken script for the 15 slides, about ten minutes. The speaker notes in the slide deck hold a shorter version.\n\n"
 md += "\n".join(f"**Slide {i + 1}: {h}**  \n{t}\n" for i, (h, t) in enumerate(S))
 open(Path(__file__).resolve().parent.parent / "presentation" / "Ten_minute_script.md", "w", encoding="utf-8").write(md)
 print(n)

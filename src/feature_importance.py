@@ -55,10 +55,10 @@ if __name__ == "__main__":
     json.dump({"base_auc": base, "n": len(y), "auc_drop": res}, open(OUT / "feature_importance.json", "w"), indent=1)
 
     GREEN, RED, GREY, EBONY, SOFT = "#4C7A52", "#B8402A", "#A79F8F", "#1F1D1A", "#55504A"
-    plt.rcParams.update({"font.family": "Segoe UI", "font.size": 22, "svg.fonttype": "path", "axes.spines.top": False,
+    plt.rcParams.update({"axes.facecolor": "#FBF7EC", "font.family": "Segoe UI", "font.size": 22, "svg.fonttype": "path", "axes.spines.top": False,
                          "axes.spines.right": False, "axes.edgecolor": GREY, "text.color": EBONY, "axes.labelcolor": SOFT,
                          "xtick.color": SOFT, "ytick.color": EBONY, "xtick.major.size": 0, "ytick.major.size": 0})
-    f = plt.figure(figsize=(900 / 72, 460 / 72)); f.patch.set_alpha(0)
+    f = plt.figure(figsize=(900 / 72, 460 / 72))
     ax = f.add_axes([0.34, 0.18, 0.6, 0.78])
     k, v = list(res)[::-1], list(res.values())[::-1]
     ax.barh(k, v, color=[GREEN] * (len(k) - 1) + [RED], height=0.62)
@@ -67,5 +67,5 @@ if __name__ == "__main__":
     ax.set_xlim(0, max(v) * 1.15); ax.set_xlabel("Drop in test ROC AUC when shuffled", labelpad=10)
     fig = Path(__file__).resolve().parent.parent / "docs" / "figures"
     fig.mkdir(parents=True, exist_ok=True)
-    f.savefig(fig / "feature_importance.svg", transparent=True)
+    f.savefig(fig / "feature_importance.svg", facecolor="#FBF7EC")
     print("base", base)

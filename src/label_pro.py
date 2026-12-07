@@ -21,7 +21,7 @@ import zstandard
 
 from common import DATA, ENGINE_DIR, MATE_CP, MIN_PLY, ShardWriter, encode_board, win_pct
 
-MIN_ELO = 2400
+MIN_ELO = 2500
 MAX_PLY = 160
 ENGINE = str(next(ENGINE_DIR.rglob("stockfish*.exe")))
 RE_W = re.compile(r'\[WhiteElo "(\d+)"\]')

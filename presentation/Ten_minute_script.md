@@ -1,6 +1,6 @@
 # Ten-minute script
 
-1451 words, about 10 minutes of speech, so 9 to 10 minutes with pauses and slide changes. This is the full-length version. The speaker notes in the slide deck hold a shorter version.
+The full spoken script for the 15 slides, about ten minutes. The speaker notes in the slide deck hold a shorter version.
 
 **Slide 1: Title**  
 Good morning. I'm Harold Gonzalez. Look at the board on this slide. It is black's turn, the player is rated 588, and my model says there is a 75 percent chance the next move is a serious mistake. The arrow is the move they played, and it was a mistake. That is the project: can a model tell how hard a position is for a human being?
