@@ -291,7 +291,17 @@ Every deep model beats every traditional model on all three metrics. "Signal abo
 - Bootstrapping the test set 200 times, resampling whole games, gives a 95% interval of 0.772 to 0.777 for Maia-2 and 0.068 to 0.073 for its lead over the benchmark.
 - Repeat training runs differ by about 0.001 (Maia-2: 0.774 and 0.775; CNN: 0.742 and 0.741).
 - On the hold-out month, which was never used for training or tuning, Maia-2 scores 0.771.
+- Repeated positions do not explain the result. The split is by game, so no game is in both training and test, but the same opening position can occur in different games. 5.0% of test positions (22,422) also occur in the training set, 95% of them at move 10 or earlier. On the test positions never seen in training, every model drops by about 0.01 and the lead is unchanged (Table 12; `src/leakage_check.py`).
 - The image CNN scores 0.745 against 0.742 for the CNN that reads the position. The image model was trained once, so a gap of 0.002 is too small to call a win. The finding is that learning from raw pixels costs nothing. The pictures are clean computer drawings; photos of physical boards were not tested.
+
+*Table 12. Test ROC AUC on all test positions and on those that never occur in the training set.*
+
+| Model | All test positions | Positions never seen in training |
+|---|---|---|
+| Gradient-boosted trees (benchmark) | 0.704 | 0.694 |
+| CNN on the position | 0.742 | 0.733 |
+| CNN on board pictures | 0.745 | 0.735 |
+| Maia-2 fine-tuned | 0.774 | 0.767 |
 
 **Is the additional complexity justified?**
 
@@ -313,7 +323,7 @@ The observed mistake rate rises from 0.4% in the safest group to 40% in the risk
 
 *Figure 10. Test ROC AUC of fine-tuned Maia-2 by number of training positions. Dashed line: the CNN on the position, trained on all the data.*
 
-*Table 12. Test ROC AUC of fine-tuned Maia-2 by training-set size.*
+*Table 13. Test ROC AUC of fine-tuned Maia-2 by training-set size.*
 
 | Training positions | 100,000 | 300,000 | 1,000,000 | 3,530,522 |
 |---|---|---|---|---|
@@ -341,7 +351,7 @@ The ranking of the models is the same in every rating band, so the gain from dee
 
 **What the errors look like.**
 
-*Table 13. Three groups of test positions, compared with the whole test set.*
+*Table 14. Three groups of test positions, compared with the whole test set.*
 
 | Group | Positions | Average rating | Average legal moves | Win probability lost by the move |
 |---|---|---|---|---|
@@ -368,7 +378,7 @@ The ranking of the models is the same in every rating band, so the gain from dee
 
 To check that the model can be used, not only evaluated, it was wrapped in a small scoring service (`src/service.py`): a position and a list of ratings go in, and the mistake risk for each rating comes out.
 
-*Table 14. Response time of the scoring service.*
+*Table 15. Response time of the scoring service.*
 
 | | Graphics card (RTX 5070) | CPU, 8 threads |
 |---|---|---|
@@ -378,7 +388,7 @@ To check that the model can be used, not only evaluated, it was wrapped in a sma
 
 The service validates every request (illegal positions, finished games, ratings and time controls outside the trained range are refused) and logs what it scores. Under load, requests that arrive while the model is busy are scored together in one pass.
 
-*Table 15. Load test: 1,000 requests per row over HTTP on one machine.*
+*Table 16. Load test: 1,000 requests per row over HTTP on one machine.*
 
 | Simultaneous clients | Requests per second | Median | 95th percentile | Errors |
 |---|---|---|---|---|
@@ -401,6 +411,8 @@ The repository has continuous integration and 39 automated tests covering the la
 - **Grandmaster calibration.** The model ranks grandmaster positions well but predicts mistakes too often: an average of 4.9% against a true 1.9%.
 - **Clean pictures only.** The image model was trained on computer-drawn boards. Photographs of physical boards would need a recognition step in front.
 - **Label noise.** Engine evaluations are noisy near the 10-point threshold.
+- **External comparison.** Maia's 71.7% was measured on its own test set, so that figure is context, not a head-to-head result. Results are not broken down by time control.
+- **No from-scratch control for Maia-2.** The Maia-2 architecture was not trained from random weights, so its gain is attributed to pretraining on indirect evidence: the data-scaling curve in section 9.
 - **No user study.** Whether practising on flagged positions makes players better is untested.
 
 Two next steps are already tested. Fine-tuning on 60% of the grandmaster games and testing on a held-out 30% lifts AUC on that held-out part from 0.785 to 0.807 and brings the average prediction to 1.7%. Adding the engine's evaluation as one more input lifts the main result from 0.774 to 0.810. After that: more data, the newer Maia-3 weights, and a study of whether training on flagged positions makes players better.

@@ -90,7 +90,7 @@ requirements.txt
 | `model.py`, `train_cnn.py` | Residual CNN, training loop, tuning grid |
 | `train_pixels.py` | Image model: draws every position as a picture and trains a CNN on the pixels |
 | `maia_transfer.py`, `pro_finetune.py` | Fine-tuning the pretrained Maia-2 network; adapting it to grandmaster games |
-| `analyze.py`, `demo.py`, `ci.py` | Test-set comparison, error analysis, rating sweep, grandmaster test, bootstrap confidence intervals |
+| `analyze.py`, `demo.py`, `ci.py`, `leakage_check.py` | Test-set comparison, error analysis, rating sweep, grandmaster test, bootstrap confidence intervals, repeated-position check |
 | `infer.py`, `viz.py` | Score any position for several ratings; draw boards |
 | `service.py`, `bench.py`, `loadtest.py`, `monitor.py` | Scoring service, speed and load tests, health check on new data |
 | `collect.py`, `report_figures.py`, `make_notebook.py`, `make_script.py`, `make_pdfs.py` | Gather results; build the figures, notebook, script and PDFs |
@@ -126,6 +126,7 @@ python src/maia_transfer.py data=lichess_all epochs=3
 python src/analyze.py lichess_all maia
 python src/demo.py lichess_all maia
 python src/ci.py lichess_all
+python src/leakage_check.py                                                    # test positions also seen in training
 python src/maia_transfer.py data=lichess_all subset=100000 name=maia_s100000   # data scaling (also 300000, 1000000)
 python src/maia_transfer.py data=lichess_all ablate=board name=maia_boardonly  # input ablation
 python src/maia_transfer.py data=lichess_all eval=1 name=maia_eval             # engine evaluation as an input
