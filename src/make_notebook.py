@@ -418,9 +418,11 @@ print(f"Riskiest tenth vs safest tenth: {obs[-1] / obs[0]:.0f} times the mistake
 print(f"Share of all mistakes that fall in the riskiest tenth: {yte[top].sum() / yte.sum() * 100:.0f}%")
 """)
 
-md("## 7. Error analysis
+md("""
+## 7. Error analysis
 
-The networks were re-run for this notebook, and mixed-precision inference is not bit-identical between runs, so counts here can differ by a few dozen positions from the report, which uses the predictions saved by the original training runs. The scores agree to three decimals.")
+The networks were re-run for this notebook, and mixed-precision inference is not bit-identical between runs, so counts here can differ by a few dozen positions from the report, which uses the predictions saved by the original training runs. The scores agree to three decimals.
+""")
 
 code("""
 bt, ph = D.band(dt["elo_self"]), D.phase(dt)
