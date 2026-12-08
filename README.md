@@ -4,6 +4,8 @@
 
 **Deep Learning final project · Harold Gonzalez · New College · December 2026**
 
+<p align="center"><a href="docs/Project_report.pdf"><img src="docs/figures/cover.jpg" alt="Report cover: A machine learning study of human error" width="420"></a><br><em>Cover of the <a href="docs/Project_report.pdf">project report</a>. The cover illustration is AI-generated artwork; every figure inside the report is produced by the code in this repository.</em></p>
+
 A chess engine tells you the best move. It does not tell you how likely a person is to miss it. This project trains a supervised deep learning model that takes a chess position, the player's rating and their clock, and returns the probability that their next move is a serious mistake (a move that loses 10 or more points of win probability).
 
 ## The dataset was built from scratch
